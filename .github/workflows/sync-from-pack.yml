@@ -1,0 +1,53 @@
+name: Sync mirror from dsh-research-pack
+
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout hub
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch core main
+        run: |
+          set -euo pipefail
+          git remote add core https://github.com/PerryLink/dsh-research-pack.git 2>/dev/null || true
+          git fetch --depth=1 core main
+
+      - name: Mirror core files (preserve .github and npm)
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/core-src
+          mkdir -p /tmp/core-src
+          git archive FETCH_HEAD | tar -x -C /tmp/core-src
+          rsync -a --delete --exclude='.git' --exclude='.github' --exclude='npm' /tmp/core-src/ ./
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('README.md')
+          s = p.read_text(encoding='utf-8')
+          banner = "> **Auxiliary sync mirror.** Core repository: <https://github.com/PerryLink/dsh-research-pack> · npm: <https://www.npmjs.com/package/dsh-research-pack>\n>\n> This repository mirrors the core automatically; use the core repository for issues and releases.\n\n"
+          if not s.startswith('> **Auxiliary sync mirror.**'):
+              p.write_text(banner + s, encoding='utf-8')
+          PY
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then
+            echo 'hub already up to date'
+          else
+            git commit -m "chore(sync): mirror dsh-research-pack"
+            git push origin HEAD:main
+          fi

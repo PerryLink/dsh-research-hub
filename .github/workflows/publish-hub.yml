@@ -1,0 +1,29 @@
+name: Publish hub meta package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Upgrade npm for Trusted Publishing
+        run: npm install -g npm@^11.5.1
+      - name: Publish dsh-research-hub
+        working-directory: npm
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if npm view "${name}@${version}" version >/dev/null 2>&1; then
+            echo "${name}@${version} already published; skipping"
+          else
+            npm publish --provenance --access public
+          fi

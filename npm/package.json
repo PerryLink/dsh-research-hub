@@ -1,0 +1,33 @@
+{
+  "name": "dsh-research-hub",
+  "version": "0.1.23",
+  "description": "Auxiliary npm meta package for dsh-research-pack: pulls the core DeepSeek Harness research suite bundle.",
+  "license": "Apache-2.0",
+  "author": "PerryLink contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PerryLink/dsh-research-hub.git",
+    "directory": "npm"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-research-pack#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-research-pack/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "deepseek-harness",
+    "research",
+    "meta"
+  ],
+  "dependencies": {
+    "dsh-research-pack": "^0.1.23"
+  },
+  "files": [
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
