@@ -1,4 +1,4 @@
-# Configuration & Bundle Reference (`dsh-research-pack` / `dsh-research-hub` Mirror)
+# Configuration & Bundle Reference (`dsh-research-pack`)
 
 ## Plugin Configuration
 

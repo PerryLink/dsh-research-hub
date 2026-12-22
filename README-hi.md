@@ -1,11 +1,11 @@
-# dsh-research-pack (`dsh-research-hub` Mirror)
+# dsh-research-pack
 
 [English](README.md) | [简体中文](README-zh.md) | हिन्दी
 
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE) [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-brightgreen.svg)](package.json) [![DSH plugin](https://img.shields.io/badge/dsh--plugin-✅-green)](https://github.com/topics/dsh-plugin)
 
 <!-- automd:compat -->
-Verified on DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · Auxiliary sync mirror of `PerryLink/dsh-research-pack`
+Verified on DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · 12 bundled research plugins + `research_doctor`
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -16,7 +16,7 @@ Verified on DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · Auxilia
 
 ## अवलोकन
 
-यह रिपॉजिटरी [PerryLink/dsh-research-pack](https://github.com/PerryLink/dsh-research-pack) (npm: [dsh-research-pack](https://www.npmjs.com/package/dsh-research-pack)) का सहायक सिंक मिरर है; कृपया समस्याओं और रिलीज़ के लिए मुख्य रिपॉजिटरी का उपयोग करें। `dsh-research-pack` एक ही निर्भरता ट्री और `cordis.patch.yml` के अंतर्गत बारह PerryLink DeepSeek Harness शोध प्लगइन्स को बंडल करता है, और `.research-rep` के लिए केवल-पठन `research_doctor` स्वास्थ्य जाँच जोड़ता है।
+`dsh-research-pack` PerryLink DeepSeek Harness शोध प्लगइन परिवार के लिए एक-कमांड बंडल है। यह एक ही निर्भरता ट्री और `cordis.patch.yml` के अंतर्गत बारह साक्ष्य, सत्यापन, व्यवस्थित-समीक्षा और रिपोर्टिंग प्लगइन्स को इंस्टॉल और माउंट करता है, तथा `research_doctor` जोड़ता है — `.research-rep` स्टोर, माउंट की गई सेवाओं, जर्नल और नवीनतम सीलबंद रिकॉर्ड के लिए एक केवल-पठन स्वास्थ्य जाँच।
 
 ## त्वरित शुरुआत
 
@@ -24,22 +24,22 @@ Verified on DeepSeek Harness `dsh-v0.3.0-rc.4` · Node `>=24.9.0 <25` · Auxilia
 
 ```sh
 dsh plugin --profile <name> add dsh-research-pack
-dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-check|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
+dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|statcheck|claim-verify|sr-ledger|meta-analysis|manuscript|retraction|repro-audit|library'
 ```
 
 फिर एजेंट से `research_doctor` चलाने के लिए कहें। एक स्वस्थ प्रोफ़ाइल `research_doctor: ok`, `researchEvidence` और `researchReport` दोनों सेवाओं को सक्रिय, और नवीनतम रिकॉर्ड को `(sealed)` के रूप में रिपोर्ट करता है।
 
 ## मुख्य क्षमताएँ
 
-- **एक-कमांड 12-प्लगइन बंडल**: `dsh-research-core`, `dsh-claim-verify`, `dsh-cite-verify`, `dsh-doc-anchor`, `dsh-library`, `dsh-manuscript-check`, `dsh-meta-analysis`, `dsh-repro-audit`, `dsh-research-report`, `dsh-retraction-watch`, `dsh-sr-ledger`, और `dsh-statcheck` को एक समन्वित परत के रूप में माउंट करता है।
-- **केवल-पठन स्टोर निदान (`research_doctor`)**: `ctx.researchEvidence` और `ctx.researchReport` माउंट सत्यापित करता है, सभी छह REP JSONL जर्नल (`snapshots`, `evidence`, `evidence-checks`, `claims`, `verdicts`, `audits`) का निरीक्षण करता है, और सीलबंद `records/*.rep.json` फ़ाइलों का सारांश देता है।
+- **एक-कमांड 12-प्लगइन बंडल**: `dsh-research-core`, `dsh-claim-verify`, `dsh-cite-verify`, `dsh-doc-anchor`, `dsh-library`, `dsh-manuscript-check`, `dsh-meta-analysis`, `dsh-repro-audit`, `dsh-research-report`, `dsh-retraction-watch`, `dsh-sr-ledger`, और `dsh-statcheck` को उनके कार्यान्वयन को दोहराए बिना एक समन्वित परत के रूप में माउंट करता है।
+- **केवल-पठन स्टोर निदान (`research_doctor`)**: `ctx.researchEvidence` और `ctx.researchReport` माउंट सत्यापित करता है, अस्तित्व, बाइट्स, पंक्ति संख्या और विकृत पंक्तियों के लिए सभी छह REP JSONL जर्नल (`snapshots`, `evidence`, `evidence-checks`, `claims`, `verdicts`, `audits`) का निरीक्षण करता है, और सीलबंद `records/*.rep.json` फ़ाइलों का सारांश देता है।
 - **कार्रवाई योग्य सुधार संकेत**: अनुपस्थित स्टोर रूट, अनसील्ड रिकॉर्ड, विकृत जर्नल या अनमाउंट सेवाओं की पहचान करने वाले संरचित `hints[]` लौटाता है।
 
 ## यह कैसे काम करता है
 
 ![dsh-research-pack workflow diagram](docs/assets/dsh-research-suite-flow-v5-light.svg)
 
-एक एकल `dsh plugin add` बारह सदस्य प्लगइन पंक्तियों और `research_doctor` पंक्ति वाला बंडल पैच इंस्टॉल करता है। रनटाइम पर, सदस्य प्लगइन `researchEvidence`, `researchReport`, और अपने डोमेन टूल माउंट करते हैं, जबकि `research_doctor` `.research-rep` का केवल-पठन निरीक्षण करता है।
+एक एकल `dsh plugin add` बारह सदस्य प्लगइन पंक्तियों और `research_doctor` पंक्ति वाला बंडल पैच इंस्टॉल करता है। रनटाइम पर, सदस्य प्लगइन `researchEvidence`, `researchReport`, और अपने डोमेन टूल माउंट करते हैं, जबकि `research_doctor` `.research-rep` का केवल-पठन निरीक्षण करता है और स्वास्थ्य स्थिति तथा संकेत रिपोर्ट करता है।
 
 ## कमांड, टूल और UI
 
@@ -48,7 +48,7 @@ dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|st
 
 ## कॉन्फ़िगरेशन
 
-मुख्य विकल्प: `enabled` (`true`), `root` (`".research-rep"`), और `maxScanBytes` (`16777216`)। पूर्ण कॉन्फ़िगरेशन और जाँच-फ़ील्ड विवरण [docs/configuration.md](docs/configuration.md) में हैं।
+मुख्य विकल्प: `enabled` (`true` — `false` सेट करने से केवल `research_doctor` अक्षम होता है), `root` (`".research-rep"`), और `maxScanBytes` (`16777216`)। पूर्ण कॉन्फ़िगरेशन और जाँच-फ़ील्ड विवरण [docs/configuration.md](docs/configuration.md) में हैं।
 
 ## सुरक्षा सीमाएँ, अनुमतियाँ और ज्ञात सीमाएँ
 
@@ -64,13 +64,13 @@ dsh --profile <name> --dump-config | grep -E 'research|cite-verify|doc-anchor|st
 
 ## एक्सटेंशन और उन्नत उपयोग
 
-- **मुख्य रिपॉजिटरी और मिरर**: समस्याएँ, PR और रिलीज़ [PerryLink/dsh-research-pack](https://github.com/PerryLink/dsh-research-pack) में ट्रैक किए जाते हैं; `dsh-research-hub` npm मेटा पैकेज `dsh-research-pack` पर निर्भर करता है।
+- **पैकेज पहचान**: `dsh-research-pack` पूर्व अप्रचलित npm नामों (`dsh-research-suite-plugin`, `@perrylink/dsh-research-suite`, `perrylink-dsh-research-suite`) का उत्तराधिकारी है। [PerryLink/dsh-research-hub](https://github.com/PerryLink/dsh-research-hub) पर एक सहायक सिंक मिरर बनाए रखा जाता है।
 - **सीमित शोध प्रीसेट**: वैकल्पिक उद्योग-शोध व्यक्तित्व के लिए, `--patch` के माध्यम से `dsh-industry-research` का `presets/industry-research.patch.yml` लागू करें।
 
 ## अक्सर पूछे जाने वाले प्रश्न
 
-- **मुझे समस्याएँ या पुल अनुरोध कहाँ दर्ज करने चाहिए?** [PerryLink/dsh-research-pack](https://github.com/PerryLink/dsh-research-pack) पर मुख्य रिपॉजिटरी का उपयोग करें; `dsh-research-hub` एक स्वचालित सिंक मिरर है।
-- **क्या `research_doctor` विकृत JSONL जर्नल को स्वचालित रूप से ठीक करता है?** नहीं। यह सख्ती से केवल-पठन है और सुधार संकेतों के साथ विकृत पंक्तियों की रिपोर्ट करता है।
+- **क्या `research_doctor` विकृत JSONL जर्नल को स्वचालित रूप से ठीक करता है?** नहीं। यह सख्ती से केवल-पठन है और सुधार संकेतों के साथ विकृत पंक्तियों की रिपोर्ट करता है ताकि आप सुरक्षित रूप से ऑडिट और मरम्मत कर सकें।
+- **नए प्रोफ़ाइल पर `research_doctor` `warn` क्यों रिपोर्ट करता है?** नए प्रोफ़ाइल में अभी तक `.research-rep` निर्देशिका नहीं होती; जैसे ही कोई सदस्य प्लगइन अपना पहला साक्ष्य रिकॉर्ड लिखता है, चेतावनी हट जाती है।
 
 ## इकोसिस्टम और अंतरसंचालनीयता
 
