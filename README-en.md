@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/dsh-research-pack?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-research-pack)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-research-hub?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-research-hub?ref=badge)
+[![dshfind downloads](https://dshfind.com/api/badge/PerryLink/dsh-research-pack?metric=downloads)](https://dshfind.com/plugins/PerryLink/dsh-research-pack?ref=badge)
 
 [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
