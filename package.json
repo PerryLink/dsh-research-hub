@@ -1,6 +1,6 @@
 {
   "name": "dsh-research-pack",
-  "version": "0.1.31",
+  "version": "0.1.32",
   "description": "One-command research suite for DeepSeek Harness: installs the core evidence, verification, systematic-review and report plugins as one bundle layer, and adds a research_doctor health check for the REP store.",
   "author": "PerryLink contributors",
   "license": "Apache-2.0",
@@ -29,15 +29,23 @@
     "examples",
     "CHANGELOG.md",
     "README.md",
-    "README-zh.md",
+    "README-zh-TW.md",
+    "README-en.md",
+    "README-ja.md",
+    "README-ko.md",
+    "README-hi.md",
+    "README-es.md",
+    "README-pt.md",
+    "README-fr.md",
+    "README-de.md",
+    "README-ru.md",
     "LICENSE",
     "SECURITY.md",
     "docs/*.md",
     "docs/assets/*",
     "THIRD_PARTY_NOTICES.md",
     "locale/*.json",
-    "icon.png",
-    "README-en.md"
+    "icon.png"
   ],
   "sideEffects": false,
   "dsh": {
@@ -94,7 +102,8 @@
     "@perrylink/dsh-core": "^0.1.0"
   },
   "scripts": {
-    "check": "pnpm run typecheck && pnpm test && pnpm run check:lockfile && pnpm run build && pnpm run verify:package",
+    "check": "pnpm run typecheck && pnpm test && pnpm run check:lockfile && pnpm run check:readmes && pnpm run build && pnpm run verify:package",
+    "check:readmes": "node scripts/check-readme-sync.mjs",
     "build": "tsc -p tsconfig.json",
     "clean": "node -e \"require('node:fs').rmSync('lib',{recursive:true,force:true})\"",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json",
